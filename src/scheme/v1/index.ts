@@ -4,6 +4,7 @@ export * as Role from './role'
 export * as User from './user'
 export * as Team from './team'
 export * as Video from './video'
+export * as Genre from './genre'
 
 export * as GetTeamsMethod from './methods/getTeams'
 export * as GetTeamsRolesMethod from './methods/getTeamsRoles'
