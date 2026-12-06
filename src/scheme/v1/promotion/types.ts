@@ -1,10 +1,11 @@
 import type { components } from '@/generated/scheme.v1'
 import type { scheme as Image } from '@/scheme/v1/image'
 import type { NestedKeyOf } from '@/helpers/nestedKeyOf'
+import type { scheme as Release } from '@/scheme/v1/release'
 
 export type PromotionApiScheme = components['schemas']['models.media.promotions.v1.promotion']
 
-export interface PromotionType {
+export interface Promotion {
   id: string | null
   url: string | null
   urlLabel: string | null
@@ -14,8 +15,8 @@ export interface PromotionType {
   isAd: boolean | null
   adErid: string | null
   adOrigin: string | null
-  release: null // TODO: Add after implementing release type
+  release: Release.Release | null
   hasOverlay: boolean | null
 }
 
-export type PromotionTypeFieldsPaths = NestedKeyOf<PromotionApiScheme>
+export type PromotionFieldsPaths = NestedKeyOf<PromotionApiScheme>
