@@ -1,7 +1,7 @@
-/* eslint-disable @typescript-eslint/no-empty-object-type */
 import type { components } from '@/generated/scheme.v1'
 import type { NestedKeyOf } from '@/helpers/nestedKeyOf'
 import type { scheme as Image } from '@/scheme/v1/image'
+import type { scheme as Genre } from '@/scheme/v1/genre'
 
 export type ReleaseApiScheme = components['schemas']['models.anime.releases.v1.release'] & { genres?: readonly components['schemas']['models.anime.genres.v1.genre'][] }
 export type ReleaseTypeApiScheme = components['schemas']['models.anime.releases.v1.release.type']
@@ -10,21 +10,22 @@ export type ReleaseNameApiScheme = components['schemas']['models.anime.releases.
 export type ReleaseSeasonApiScheme = components['schemas']['models.anime.releases.v1.release.season']
 export type ReleaseAgeRatingApiScheme = components['schemas']['models.anime.releases.v1.release.ageRating']
 export type ReleasePublishDayApiScheme = components['schemas']['models.anime.releases.v1.release.publishDay']
+export type ReleaseSeasonValueApiScheme = components['schemas']['enums.anime.releases.release.season']
 
-export interface ReleaseType {
+export interface Release {
   id: number | null
-  type: ReleaseTypeType | null
+  type: ReleaseType | null
   year: number | null
-  bname: ReleaseNameType | null
+  bname: ReleaseName | null
   alias: string | null
-  season: ReleaseSeasonType | null
+  season: ReleaseSeason | null
   poster: Image.ImageWithOptimized | null
   freshAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
   isOngoing: boolean | null
-  ageRating: ReleaseAgeRatingType | null
-  publishDay: ReleasePublishDayType | null
+  ageRating: ReleaseAgeRating | null
+  publishDay: ReleasePublishDay | null
   description: string | null
   notification: boolean | null
   episodesTotal: number | null
@@ -39,30 +40,48 @@ export interface ReleaseType {
   addedInWathingCollection: number | null
   addedInPostponedCollection: number | null
   addedInAbandonedCollection: number | null
-  genres: null // TODO: Implement scheme & type genres and add to release type
-}
-
-export interface ReleaseTypeType {
-  value: ReleaseTypeValueType | null
-  description: string | null
+  genres: Genre.Genre[] | null
 }
 
 export type ReleaseTypeValueType = components['schemas']['enums.anime.releases.release.type']
 
-export interface ReleaseNameType {
-  // TODO: Implement scheme & type release name and add to release type
+export type ReleaseSeasonValueType = components['schemas']['enums.anime.releases.release.season']
+
+export type ReleaseAgeRatingValueType = components['schemas']['enums.anime.releases.release.ageRating']
+
+export type ReleasePublishDayValueType = components['schemas']['enums.anime.releases.release.publishDay']
+
+export interface ReleaseType {
+  value: ReleaseTypeValueType | null
+  description: string | null
 }
 
-export interface ReleaseSeasonType {
-  // TODO: Implement scheme & type release season and add to release type
+export interface ReleaseName {
+  main: string | null
+  english: string | null
+  alternative: string | null
 }
 
-export interface ReleaseAgeRatingType {
-  // TODO: Implement scheme & type release age rating and add to release type
+export interface ReleaseSeason {
+  value: ReleaseSeasonValueType | null
+  description: string | null
 }
 
-export interface ReleasePublishDayType {
-  // TODO: Implement scheme & type release publish day and add to release type
+export interface ReleaseAgeRating {
+  value: ReleaseAgeRatingValueType | null
+  label: string | null
+  isAdult: boolean | null
+  description: string | null
 }
 
-export type ReleaseTypeFieldsPaths = NestedKeyOf<ReleaseApiScheme>
+export interface ReleasePublishDay {
+  value: ReleasePublishDayValueType | null
+  description: string | null
+}
+
+export type ReleaseFieldsPaths = NestedKeyOf<ReleaseApiScheme>
+export type ReleaseTypeFieldsPaths = NestedKeyOf<ReleaseTypeApiScheme>
+export type ReleaseNameFieldsPaths = NestedKeyOf<ReleaseNameApiScheme>
+export type ReleaseSeasonFieldsPaths = NestedKeyOf<ReleaseSeasonApiScheme>
+export type ReleaseAgeRatingFieldsPaths = NestedKeyOf<ReleaseAgeRatingApiScheme>
+export type ReleasePublishDayFieldsPaths = NestedKeyOf<ReleasePublishDayApiScheme>
